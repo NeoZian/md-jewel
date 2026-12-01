@@ -21,7 +21,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&family=Source+Serif+4:opsz,wght@8..60,500;8..60,600&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="assets/css/style.css">
+  <link rel="stylesheet" href="assets/css/style.css?v=cosmic-2">
 
   <script type="application/ld+json">
   {
@@ -51,6 +51,12 @@
   </script>
 </head>
 <body data-theme="space">
+  <div class="cosmos" aria-hidden="true">
+    <div class="cosmic-cloud cloud-one"></div>
+    <div class="cosmic-cloud cloud-two"></div>
+    <div class="cosmic-cloud cloud-three"></div>
+    <canvas id="cosmic-stars"></canvas>
+  </div>
   <div class="scroll-progress" aria-hidden="true"><span></span></div>
   <a class="skip-link" href="#main">Skip to content</a>
 
@@ -81,10 +87,10 @@
       <div class="theme-switcher" aria-label="Theme switcher">
         <button class="theme-toggle" type="button" aria-expanded="false" aria-controls="theme-panel">
           <span class="theme-toggle-dot" aria-hidden="true"></span>
-          <span>Theme</span>
+          <span class="theme-name">Space</span><span class="theme-chevron" aria-hidden="true">⌄</span>
         </button>
         <div class="theme-panel" id="theme-panel" hidden>
-          <p class="theme-panel-title">Choose a theme</p>
+          <p class="theme-panel-title">Appearance</p>
           <div class="theme-options">
             <button class="theme-option" type="button" data-theme-choice="space">
               <span class="theme-swatch theme-space"></span>
@@ -103,6 +109,7 @@
               <span>Nova</span>
             </button>
           </div>
+          <button class="motion-toggle" type="button" aria-pressed="true"><span>Background motion</span><span class="motion-state">On</span></button>
         </div>
       </div>
 
@@ -121,7 +128,7 @@
           <h1>Md Jewel</h1>
           <p class="hero-title">I study AI problems, write research, and build the systems around them.</p>
           <p class="hero-summary">
-            I am an AI/ML researcher and software engineer working across machine learning, computer vision, healthcare AI, explainable AI, and LLM-based systems. My research includes three published papers and two accepted journal papers, alongside ongoing work in adaptive learning, computer vision and local AI. I am interested in how models learn, generalise and operate efficiently, and in turning careful experiments into practical systems.
+            My work spans machine learning, computer vision, healthcare AI, explainable AI and large language models. I am particularly interested in how models learn, generalise and operate efficiently, and in translating research ideas into practical, reliable systems.
           </p>
 
           <div class="hero-actions">
@@ -136,7 +143,10 @@
             <a href="https://www.linkedin.com/in/md-jewel-ai/" target="_blank" rel="noopener">LinkedIn <span>↗</span></a>
           </div>
 
-          <p class="hero-now"><strong>Right now:</strong> preparing for 2027 PhD applications, following accepted papers through production, and developing research prototypes and local AI systems.</p>
+          <a class="scholar-highlight" href="https://scholar.google.com/citations?user=TiVHGlsAAAAJ&amp;hl=en" target="_blank" rel="noopener" aria-label="69 Google Scholar citations, last reported November 2026. View profile.">
+            <span class="scholar-count">69</span><span class="scholar-details"><strong>Google Scholar citations</strong><small>November 2026</small></span><span class="scholar-arrow" aria-hidden="true">↗</span>
+          </a>
+          <p class="hero-now"><strong>Right now:</strong> Developing research prototypes and exploring efficient, reliable AI systems.</p>
         </div>
 
         <aside class="profile-card" aria-label="About Md Jewel">
@@ -145,7 +155,6 @@
               <source srcset="assets/images/md-jewel.webp" type="image/webp">
               <img class="profile-photo" src="assets/images/md-jewel.jpg" alt="Portrait of Md Jewel">
             </picture>
-            <span class="portrait-accent" aria-hidden="true"></span>
           </div>
 
           <div class="profile-copy">
@@ -160,16 +169,7 @@
             </div>
           </div>
         </aside>
-      <div class="research-stats" aria-label="Research statistics">
-        <div class="stat-grid">
-          <a class="stat stat-scholar" href="https://scholar.google.com/citations?user=TiVHGlsAAAAJ&amp;hl=en" target="_blank" rel="noopener"><strong>69</strong><span>Google Scholar citations ↗</span></a>
-          <a class="stat" href="#published"><strong>3</strong><span>Published papers</span></a>
-          <a class="stat" href="#accepted"><strong>2</strong><span>Accepted papers</span></a>
-          <a class="stat" href="#under-review"><strong>3</strong><span>Under review*</span></a>
-        </div>
-        <p class="stats-note">Citations last reported in November 2026. *Includes the Ethereum manuscript, whose status is last recorded as under review. Thesis repository output is not counted as a peer-reviewed paper.</p>
-      </div>
-      </div>
+</div>
 
       <div class="shell interest-strip" aria-label="Research interests">
         <p>I keep coming back to</p>
@@ -238,12 +238,12 @@
         <div class="section-header reveal">
           <div>
             <p class="section-label"><span>02</span> Publications</p>
-            <h2>Published work, accepted papers, and what I am working through now.</h2>
+            <h2>Selected publications and ongoing research.</h2>
           </div>
           <a class="inline-link" href="https://scholar.google.com/citations?user=TiVHGlsAAAAJ&amp;hl=en" target="_blank" rel="noopener">Google Scholar ↗</a>
         </div>
 
-        <div class="group-heading reveal" id="accepted"><h3>Accepted for publication</h3><p>Two peer-reviewed journal papers; publication and article DOI pending.</p></div>
+        <div class="group-heading reveal" id="accepted"><h3>Accepted for publication</h3><p>Journal articles accepted for publication.</p></div>
         <div class="publication-list"><article class="publication-item publication-featured reveal">
 <div class="publication-year">2026</div>
 <div class="publication-body">
@@ -253,7 +253,7 @@
 <p class="publication-note">A hybrid healthcare-AI study combining symptom classification with skin-lesion segmentation for diagnosis and severity assessment.</p>
 </div>
 </article><article class="publication-item publication-featured reveal"><div class="publication-year">2026</div><div class="publication-body"><div class="publication-meta"><span class="badge badge-accepted">Accepted</span><span>International Journal of Engineering Pedagogy (iJEP)</span></div><h3>Moving Beyond Student Feedback: A Seven-Factor, Fairness-Aware, and Tamper-Evident Framework for Faculty Evaluation</h3><p class="authors"><strong>Md Jewel</strong> (co-author; final bibliographic citation pending)</p><p class="publication-note">Seven-factor faculty evaluation with NLP-based sentiment, explainable scoring, fairness assessment and tamper-evident auditing. Accepted in November 2026; publication pending.</p></div></article></div>
-        <div class="group-heading reveal" id="published"><h3>Published papers</h3><p>Three peer-reviewed journal and conference publications.</p></div>
+        <div class="group-heading reveal" id="published"><h3>Published papers</h3><p>Journal and conference publications.</p></div>
         <div class="publication-list"><article class="publication-item reveal">
 <div class="publication-year">2025</div>
 <div class="publication-body">
@@ -281,7 +281,7 @@
 </article></div>
         <div class="group-heading reveal" id="under-review"><h3>Manuscripts under peer review</h3><p>Ongoing submissions, separate from published and accepted work.</p></div>
         <div class="publication-list"><article class="publication-item reveal"><div class="publication-year">2026</div><div class="publication-body"><div class="publication-meta"><span class="badge badge-prep">Under review</span><span>Computer vision and workforce training</span></div><h3>FORGE-Vision: A Hybrid Computer Vision and Generative AI System for Real-Time and Simulation-Based Employee Training</h3><p class="authors">Research collaboration</p><p class="publication-note">Hybrid recognition and procedural deviation monitoring with corrective feedback; simulation-based evaluation.</p><a class="inline-link" href="https://github.com/Mashkur2016/forge-vision/" target="_blank" rel="noopener">Project repository ↗</a></div></article><article class="publication-item reveal"><div class="publication-year">2026</div><div class="publication-body"><div class="publication-meta"><span class="badge badge-prep">Under review</span><span>International Journal of Interactive Mobile Technologies (iJIM)</span></div><h3>Project Synapse for Adaptive Web Learning and Reproducible Simulation</h3><p class="publication-note">Rule-based mastery adaptation and optional local LLM-assisted explanations through Ollama; evaluated with software tests and fictional learner simulations, not a learner trial.</p></div></article><article class="publication-item reveal"><div class="publication-year">2026</div><div class="publication-body"><div class="publication-meta"><span class="badge badge-prep">Under review (last recorded)</span><span>Financial time-series forecasting</span></div><h3>Multivariate Time Series Modeling of Ethereum Price Dynamics Incorporating Market Indicators</h3><p class="authors">Muhammad Noraiz Abid, Karim Mohammed Rezaul, <strong>Md Jewel</strong>, Kazy Noor-E-Alam Siddiquee, Md Shabiul Islam</p><p class="publication-note">Comparative forecasting of Ethereum using multivariate market indicators.</p></div></article></div>
-        <div class="group-heading reveal" id="thesis"><h3>Thesis &amp; repository output</h3><p>Separate from the peer-reviewed publication count.</p></div>
+        <div class="group-heading reveal" id="thesis"><h3>Thesis &amp; repository output</h3><p>Undergraduate research and repository record.</p></div>
         <div class="publication-list"><article class="publication-item reveal"><div class="publication-year">2020</div><div class="publication-body"><div class="publication-meta"><span class="badge ">Repository</span><span>DSpace Repository, Daffodil International University</span></div><h3>Instrument Sound Classification</h3><p class="authors"><strong>M. Jewel</strong>, Al Foysal</p><p class="publication-note">Undergraduate research repository record.</p><a class="inline-link" href="http://dspace.daffodilvarsity.edu.bd:8080/handle/123456789/5324" target="_blank" rel="noopener">Repository record ↗</a></div></article></div>
       </div>
     </section>
@@ -456,6 +456,6 @@
   </footer>
 
   <a class="floating-top" href="#top" data-back-to-top aria-label="Back to top">↑</a>
-  <script src="assets/js/main.js"></script>
+  <script src="assets/js/main.js?v=cosmic-2"></script>
 </body>
 </html>

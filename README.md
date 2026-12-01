@@ -12,6 +12,6 @@ Responsive static HTML, CSS and vanilla JavaScript. No dependency installation o
 
 ## December 2026 update
 
-Research statistics, accepted papers, submitted manuscripts, research prototypes, professional experience, skills and page metadata have been refreshed. The citation count is a dated snapshot (not a live scrape). Thesis/repository output is counted separately from peer-reviewed papers. Research and software engineering projects are grouped separately.
+Publications and projects reflect the latest reported research statuses. The Google Scholar citation figure is a dated snapshot (not a live scrape). Publication statuses are shown with their individual entries, not as headline totals. The original portrait is preserved. The animated starfield and nebula layers use local CSS and JavaScript, with no additional libraries. Four dark theme presets and a background-motion toggle are available in the header. Motion respects the system reduced-motion preference.
 
-Maintenance: update the dated citation snapshot and paper counts in `index.html` and the CV when publication status or citations change. Replace pending bibliographic metadata with publisher-confirmed details when available. Keep profile links and project URLs consistent with the CV.
+Maintenance: update the dated citation snapshot in `index.html` and the CV when citations change. Update individual publication entries as their status changes. Replace pending bibliographic metadata with publisher-confirmed details when available. Keep profile links and project URLs consistent with the CV.

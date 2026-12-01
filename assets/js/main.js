@@ -4,7 +4,94 @@
   document.body.classList.add('js-ready');
 
   const themes = ['space', 'aurora', 'nebula', 'nova'];
-  const savedTheme = localStorage.getItem('portfolio-theme');
+  const readSetting = (key) => { try { return localStorage.getItem(key); } catch { return null; } };
+  const writeSetting = (key, value) => { try { localStorage.setItem(key, value); } catch { /* private or file browsing */ } };
+  const savedTheme = readSetting('portfolio-theme');
+  const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)');
+  const motionButton = document.querySelector('.motion-toggle');
+  const themeName = document.querySelector('.theme-name');
+  const canvas = document.getElementById('cosmic-stars');
+  const ctx = canvas?.getContext('2d');
+  let motionEnabled = readSetting('portfolio-motion') !== 'off' && !reducedMotion.matches;
+  let width = 0, height = 0, stars = [], frame = 0, lastTime = 0, elapsed = 0;
+  let meteor = null, nextMeteor = 5.5;
+  let starTint = '#a8b7ff';
+
+  const random = (min, max) => min + Math.random() * (max - min);
+  const renderSky = (now = 0) => {
+    if (!ctx || !width || !height) return;
+    const animate = motionEnabled && !reducedMotion.matches && !document.hidden;
+    const dt = animate && lastTime ? Math.min((now - lastTime) / 1000, .05) : 0;
+    lastTime = now;
+    elapsed += dt;
+    ctx.clearRect(0, 0, width, height);
+    for (const star of stars) {
+      if (animate) {
+        star.x = (star.x + star.speed * dt + width) % width;
+        star.y = (star.y + star.speed * .30 * dt + height) % height;
+      }
+      const pulse = .76 + .24 * Math.sin(elapsed * star.rate + star.phase);
+      ctx.globalAlpha = star.alpha * pulse;
+      ctx.fillStyle = star.tinted ? starTint : '#ffffff';
+      ctx.beginPath(); ctx.arc(star.x, star.y, star.radius, 0, Math.PI * 2); ctx.fill();
+      if (star.radius > 1.1) {
+        ctx.globalAlpha = star.alpha * pulse * .2;
+        ctx.fillRect(star.x - 3.5, star.y - .4, 7, .8);
+        ctx.fillRect(star.x - .4, star.y - 3.5, .8, 7);
+      }
+    }
+    ctx.globalAlpha = 1;
+    if (animate && elapsed >= nextMeteor && !meteor) {
+      meteor = { x: random(width * .35, width * .94), y: random(-20, height * .32), age: 0, lifetime: random(.85, 1.3) };
+      nextMeteor = elapsed + random(9, 18);
+    }
+    if (meteor && animate) {
+      meteor.age += dt; meteor.x -= dt * 310; meteor.y += dt * 155;
+      const opacity = .58 * Math.sin(Math.PI * Math.min(1, meteor.age / meteor.lifetime));
+      const trail = ctx.createLinearGradient(meteor.x, meteor.y, meteor.x + 105, meteor.y - 52.5);
+      trail.addColorStop(0, '#ffffff'); trail.addColorStop(.25, starTint); trail.addColorStop(1, 'transparent');
+      ctx.globalAlpha = opacity; ctx.strokeStyle = trail; ctx.lineWidth = 1.5;
+      ctx.beginPath(); ctx.moveTo(meteor.x, meteor.y); ctx.lineTo(meteor.x + 105, meteor.y - 52.5); ctx.stroke(); ctx.globalAlpha = 1;
+      if (meteor.age >= meteor.lifetime) meteor = null;
+    }
+    frame = animate ? requestAnimationFrame(renderSky) : 0;
+  };
+  const stopSky = () => { if (frame) cancelAnimationFrame(frame); frame = 0; lastTime = 0; };
+  const refreshSky = () => {
+    stopSky();
+    if (!ctx) return;
+    starTint = getComputedStyle(document.body).getPropertyValue('--accent').trim() || '#a8b7ff';
+    if (!motionEnabled) meteor = null;
+    renderSky(performance.now());
+  };
+  const resizeSky = () => {
+    if (!ctx) return;
+    const dpr = Math.min(window.devicePixelRatio || 1, 1.75);
+    width = window.innerWidth; height = window.innerHeight;
+    canvas.width = Math.round(width * dpr); canvas.height = Math.round(height * dpr);
+    ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+    const count = Math.max(48, Math.min(155, Math.round(width * height / 6900)));
+    stars = Array.from({ length: count }, () => ({ x: random(0, width), y: random(0, height), radius: random(.45, 1.42), alpha: random(.25, .74), phase: random(0, 6.283), rate: random(.35, 1.05), speed: random(1.1, 6.5), tinted: Math.random() < .35 }));
+    refreshSky();
+  };
+  const applyMotion = (enabled, persist = false) => {
+    motionEnabled = enabled && !reducedMotion.matches;
+    document.body.dataset.motion = motionEnabled ? 'on' : 'off';
+    if (persist) writeSetting('portfolio-motion', enabled ? 'on' : 'off');
+    motionButton?.setAttribute('aria-pressed', String(motionEnabled));
+    const state = motionButton?.querySelector('.motion-state');
+    if (state) state.textContent = motionEnabled ? 'On' : 'Off';
+    if (motionButton) {
+      motionButton.disabled = reducedMotion.matches;
+      motionButton.title = reducedMotion.matches ? 'Disabled by your system reduced-motion preference' : 'Toggle background animation';
+    }
+    refreshSky();
+  };
+  motionButton?.addEventListener('click', () => applyMotion(!motionEnabled, true));
+  reducedMotion.addEventListener?.('change', () => applyMotion(readSetting('portfolio-motion') !== 'off'));
+  document.addEventListener('visibilitychange', () => document.hidden ? stopSky() : refreshSky());
+  window.addEventListener('resize', resizeSky, { passive: true });
+
   const menuButton = document.querySelector('.menu-toggle');
   const nav = document.querySelector('.site-nav');
   const year = document.getElementById('year');
@@ -30,14 +117,20 @@
   const applyTheme = (theme) => {
     const validTheme = themes.includes(theme) ? theme : 'space';
     document.body.setAttribute('data-theme', validTheme);
-    localStorage.setItem('portfolio-theme', validTheme);
+    writeSetting('portfolio-theme', validTheme);
+    if (themeName) themeName.textContent = validTheme[0].toUpperCase() + validTheme.slice(1);
     themeOptions.forEach((option) => {
-      option.classList.toggle('is-active', option.dataset.themeChoice === validTheme);
+      const active = option.dataset.themeChoice === validTheme;
+      option.classList.toggle('is-active', active);
+      option.setAttribute('aria-pressed', String(active));
     });
     if (themeColorMeta) themeColorMeta.setAttribute('content', themeColors[validTheme] || '#090b16');
+    refreshSky();
   };
 
   applyTheme(savedTheme || document.body.dataset.theme || 'space');
+  applyMotion(motionEnabled);
+  resizeSky();
 
   if (year) year.textContent = new Date().getFullYear();
 
@@ -60,6 +153,7 @@
   };
 
   menuButton?.addEventListener('click', () => {
+    closeThemePanel();
     const isOpen = nav?.classList.toggle('open');
     menuButton.setAttribute('aria-expanded', String(Boolean(isOpen)));
     menuButton.setAttribute('aria-label', isOpen ? 'Close navigation' : 'Open navigation');
@@ -67,7 +161,7 @@
 
   themeToggle?.addEventListener('click', () => {
     const isHidden = themePanel?.hidden !== false;
-    if (isHidden) openThemePanel();
+    if (isHidden) { closeMenu(); openThemePanel(); }
     else closeThemePanel();
   });
 
@@ -75,6 +169,7 @@
     option.addEventListener('click', () => {
       applyTheme(option.dataset.themeChoice);
       closeThemePanel();
+      themeToggle?.focus();
     });
   });
 
@@ -108,9 +203,9 @@
 
   const scrollToTop = (event) => {
     event?.preventDefault();
-    window.scrollTo({ top: 0, left: 0, behavior: 'smooth' });
+    window.scrollTo({ top: 0, left: 0, behavior: reducedMotion.matches ? 'auto' : 'smooth' });
     if (window.location.hash) {
-      history.replaceState(null, '', window.location.pathname + window.location.search);
+      try { history.replaceState(null, '', window.location.pathname + window.location.search); } catch { /* restricted preview */ }
     }
   };
 
