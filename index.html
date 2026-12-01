@@ -3,7 +3,7 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="theme-color" content="#f7f8fb">
+  <meta name="theme-color" content="#090b16">
   <meta name="description" content="Academic portfolio of Md Jewel, AI/ML researcher and software engineer. Research in machine learning, computer vision, healthcare AI, explainable AI, LLMs, and efficient ML systems. Publications, research prototypes and professional experience.">
   <meta name="keywords" content="Md Jewel, AI researcher, machine learning, computer vision, healthcare AI, LLM, RAG, transformers, explainable AI, ML systems, adaptive learning, PhD applicant">
   <meta name="author" content="Md Jewel">
@@ -50,7 +50,7 @@
   }
   </script>
 </head>
-<body>
+<body data-theme="space">
   <div class="scroll-progress" aria-hidden="true"><span></span></div>
   <a class="skip-link" href="#main">Skip to content</a>
 
@@ -77,6 +77,35 @@
         <a href="#contact">Contact</a>
         <a class="nav-cta" href="assets/docs/Md_Jewel_PhD_CV.pdf" target="_blank" rel="noopener">CV <span aria-hidden="true">↗</span></a>
       </nav>
+
+      <div class="theme-switcher" aria-label="Theme switcher">
+        <button class="theme-toggle" type="button" aria-expanded="false" aria-controls="theme-panel">
+          <span class="theme-toggle-dot" aria-hidden="true"></span>
+          <span>Theme</span>
+        </button>
+        <div class="theme-panel" id="theme-panel" hidden>
+          <p class="theme-panel-title">Choose a theme</p>
+          <div class="theme-options">
+            <button class="theme-option" type="button" data-theme-choice="space">
+              <span class="theme-swatch theme-space"></span>
+              <span>Space</span>
+            </button>
+            <button class="theme-option" type="button" data-theme-choice="aurora">
+              <span class="theme-swatch theme-aurora"></span>
+              <span>Aurora</span>
+            </button>
+            <button class="theme-option" type="button" data-theme-choice="nebula">
+              <span class="theme-swatch theme-nebula"></span>
+              <span>Nebula</span>
+            </button>
+            <button class="theme-option" type="button" data-theme-choice="nova">
+              <span class="theme-swatch theme-nova"></span>
+              <span>Nova</span>
+            </button>
+          </div>
+        </div>
+      </div>
+
     </div>
   </header>
 

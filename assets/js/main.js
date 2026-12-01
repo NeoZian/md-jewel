@@ -1,7 +1,10 @@
+
 (() => {
   document.documentElement.classList.add('js');
   document.body.classList.add('js-ready');
 
+  const themes = ['space', 'aurora', 'nebula', 'nova'];
+  const savedTheme = localStorage.getItem('portfolio-theme');
   const menuButton = document.querySelector('.menu-toggle');
   const nav = document.querySelector('.site-nav');
   const year = document.getElementById('year');
@@ -12,6 +15,29 @@
   const sections = navLinks
     .map((link) => document.querySelector(link.getAttribute('href')))
     .filter(Boolean);
+  const themeToggle = document.querySelector('.theme-toggle');
+  const themePanel = document.getElementById('theme-panel');
+  const themeOptions = [...document.querySelectorAll('[data-theme-choice]')];
+  const themeColorMeta = document.querySelector('meta[name="theme-color"]');
+
+  const themeColors = {
+    space: '#090b16',
+    aurora: '#071116',
+    nebula: '#11081c',
+    nova: '#160d0b'
+  };
+
+  const applyTheme = (theme) => {
+    const validTheme = themes.includes(theme) ? theme : 'space';
+    document.body.setAttribute('data-theme', validTheme);
+    localStorage.setItem('portfolio-theme', validTheme);
+    themeOptions.forEach((option) => {
+      option.classList.toggle('is-active', option.dataset.themeChoice === validTheme);
+    });
+    if (themeColorMeta) themeColorMeta.setAttribute('content', themeColors[validTheme] || '#090b16');
+  };
+
+  applyTheme(savedTheme || document.body.dataset.theme || 'space');
 
   if (year) year.textContent = new Date().getFullYear();
 
@@ -21,25 +47,63 @@
     menuButton?.setAttribute('aria-label', 'Open navigation');
   };
 
+  const closeThemePanel = () => {
+    if (!themePanel || !themeToggle) return;
+    themePanel.hidden = true;
+    themeToggle.setAttribute('aria-expanded', 'false');
+  };
+
+  const openThemePanel = () => {
+    if (!themePanel || !themeToggle) return;
+    themePanel.hidden = false;
+    themeToggle.setAttribute('aria-expanded', 'true');
+  };
+
   menuButton?.addEventListener('click', () => {
     const isOpen = nav?.classList.toggle('open');
     menuButton.setAttribute('aria-expanded', String(Boolean(isOpen)));
     menuButton.setAttribute('aria-label', isOpen ? 'Close navigation' : 'Open navigation');
   });
 
+  themeToggle?.addEventListener('click', () => {
+    const isHidden = themePanel?.hidden !== false;
+    if (isHidden) openThemePanel();
+    else closeThemePanel();
+  });
+
+  themeOptions.forEach((option) => {
+    option.addEventListener('click', () => {
+      applyTheme(option.dataset.themeChoice);
+      closeThemePanel();
+    });
+  });
+
   document.addEventListener('keydown', (event) => {
-    if (event.key === 'Escape' && nav?.classList.contains('open')) {
-      closeMenu();
-      menuButton?.focus();
+    if (event.key === 'Escape') {
+      if (nav?.classList.contains('open')) {
+        closeMenu();
+        menuButton?.focus();
+      }
+      if (themePanel && themePanel.hidden === false) {
+        closeThemePanel();
+        themeToggle?.focus();
+      }
     }
   });
 
   nav?.querySelectorAll('a').forEach((link) => link.addEventListener('click', closeMenu));
 
   document.addEventListener('click', (event) => {
-    if (!nav?.classList.contains('open')) return;
-    if (nav.contains(event.target) || menuButton?.contains(event.target)) return;
-    closeMenu();
+    if (nav?.classList.contains('open')) {
+      if (!nav.contains(event.target) && !menuButton?.contains(event.target)) {
+        closeMenu();
+      }
+    }
+    if (themePanel && themePanel.hidden === false) {
+      if (!themePanel.contains(event.target) && !themeToggle?.contains(event.target)) {
+        closeThemePanel();
+      }
+    }
   });
 
   const scrollToTop = (event) => {
